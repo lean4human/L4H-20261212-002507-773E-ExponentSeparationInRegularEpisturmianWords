@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Three is the first included period. The binary case on page thirty-four supplies the motivating example.",
+      "clause": "period",
+      "conclusion": "The Lean implication under the universal period binder has the claimed witness and both exponent obligations in its consequent.",
+      "definitions": "Period means the number of distinct letters in the directive run cycle as in Definition Three dot Four.",
+      "dependencies": "Only natural-number order is needed for the outer binder. The finite alphabet and the quantified witnesses are introduced within its scope.",
+      "hypotheses": "The inequality in the source restricts the integer period to values greater than two.",
+      "nonvacuity": "A cycle of any admissible length can be formed from the corresponding number of distinct letters, so the period condition permits candidates.",
+      "quantifiers": "The period is universally quantified before the existential witnesses, which can vary with the period.",
+      "scope_and_credit": "Peltomäki’s words about periods above two are read at each fixed period, in the setting of his regular-word definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit runs are allowed, and position zero lies in the first run. Strict increase from zero makes the starts unbounded and their intervals cover every position.",
+      "clause": "directive",
+      "conclusion": "This defines precisely a regular directive as a sequence of positive runs with the prescribed cyclic run letters.",
+      "definitions": "Successive run starts differ by a positive integer. The assigned residues give the repeated cycle after relabeling its distinct letters.",
+      "dependencies": "The argument uses arithmetic on natural positions and a bijection from the cycle letters to the finite alphabet of residues.",
+      "hypotheses": "The run starts begin at zero and increase strictly. At each position between consecutive starts, the directive letter is prescribed by the run index.",
+      "nonvacuity": "Positive unit lengths already give an admissible regular directive at each permitted period. Arbitrary positive lengths can also be encoded by cumulative sums.",
+      "quantifiers": "The run sequence is chosen for the witness. Its increase and its letter assignment hold for every run index and every position in that run.",
+      "scope_and_credit": "The run decomposition is from Equation Two and the cyclic condition is Peltomäki’s Definition Three dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript uses one-based indexing and Lean starts at zero. The seed contains one more letter than the preceding central word.",
+      "clause": "palindromic-closure",
+      "conclusion": "The standard word has each central word as its initial segment, which expresses the limit of the nested central words.",
+      "definitions": "The local predicate requires reversal symmetry and a seed prefix, then minimizes the length among all palindromic extensions of the same seed.",
+      "dependencies": "The standard word is determined by its nested central prefixes since their lengths grow by at least one at each step.",
+      "hypotheses": "The empty word starts the sequence and the next directive letter extends each central word to the seed for the next closure.",
+      "nonvacuity": "A seed followed by its reversal gives a palindromic extension. A shortest extension is unique because its first half, rounded up, lies in the seed and determines it.",
+      "quantifiers": "The central sequence and the standard word are chosen with the witnesses. The closure recursion and prefix relations hold at every index.",
+      "scope_and_credit": "The palindromic construction is the definition at the opening of Section Three of Peltomäki’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty block has the empty list at every offset in either word. Offset zero includes occurrences at the start.",
+      "clause": "factor-language",
+      "conclusion": "The two implications give equality of the full finite factor languages, as required for an episturmian word with this directive.",
+      "definitions": "The factor function reads a consecutive block from a natural offset. Occurrence means equality of that list with the block under review.",
+      "dependencies": "This clause uses the list factor function and the standard word constructed by the preceding closure clause.",
+      "hypotheses": "The word and the standard word use the same alphabet and the same candidate block on both sides.",
+      "nonvacuity": "The standard word itself is a word with the required factor language, so factor-language equality is consistent with the construction.",
+      "quantifiers": "The equivalence ranges over every finite list of letters and each side has its own existential starting position.",
+      "scope_and_credit": "Peltomäki defines episturmian words by equality of the two languages on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset may be zero, covering periodicity of the whole word. The positive period condition excludes the trivial zero shift.",
+      "clause": "aperiodicity",
+      "conclusion": "The absence of such a pair asserts that the candidate word is aperiodic in the paper’s sense.",
+      "definitions": "A tail has a positive period precisely when each letter of the tail equals the letter that far ahead in the same word.",
+      "dependencies": "The Lean condition directly uses the pointwise criterion for periodicity of a right-infinite tail.",
+      "hypotheses": "The condition applies to the single candidate word whose directive and factor language were already specified.",
+      "nonvacuity": "Page five relates ultimate periodicity to eventual constancy of the directive. A regular directive revisits each of its distinct letters indefinitely.",
+      "quantifiers": "The negation rules out any pair consisting of a tail offset and a positive period that works at every index from that offset.",
+      "scope_and_credit": "Peltomäki adopts aperiodicity by convention on page five, following the definition in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When length equals period the shift condition is empty and the power is one copy. A zero period is excluded.",
+      "clause": "fractional-power",
+      "conclusion": "The encoded exponent is the block length divided by the base length. This gives exactly the full copies and any last partial copy in the source definition.",
+      "definitions": "The word on the interval is a prefix of the infinite repetition of its first period letters by repeatedly subtracting that positive period from later positions.",
+      "dependencies": "The base is determined by the word at the specified offset. Positivity of its length also keeps the exponent ratios defined.",
+      "hypotheses": "The block contains at least one complete nonempty base, and its total length is a natural number.",
+      "nonvacuity": "A one-copy block is available at any offset and any positive base length. The period condition then imposes no extra letter equalities.",
+      "quantifiers": "The predicate constrains every position whose period-shifted position still lies inside the chosen finite block.",
+      "scope_and_credit": "The fractional-power convention is stated in Section Two and used by both exponent definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The power may be one full copy and may end at a partial copy when its length is integral. The bound need not be an admitted exponent.",
+      "clause": "initial-exponent",
+      "conclusion": "Finiteness of the supremum is equivalent to the rational upper bound in the target, using that the rationals are unbounded above in the reals.",
+      "definitions": "The power starts at offset zero and its length divided by its positive base length must equal the specified rational exponent.",
+      "dependencies": "The finite-initial-exponent condition uses the fractional-power predicate and order on the rationals.",
+      "hypotheses": "The length lower bound applies to the base prefix itself. Each admitted power is a prefix of the same word under review.",
+      "nonvacuity": "Taking the power length equal to arbitrarily large positive base lengths shows that the admitted set contains one.",
+      "quantifiers": "Each admitted rational exponent has witnesses for every lower bound on the base length. A common rational upper bound then ranges over all admitted exponents.",
+      "scope_and_credit": "Definition Six dot Two supplies the initial exponent and page thirty-four requires its finiteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leading length may be zero, the power length may equal the base length, and the positive base keeps the denominator positive.",
+      "clause": "diophantine-exponent",
+      "conclusion": "All real thresholds are admitted exactly when the supremum is infinite because the admitted thresholds are downward closed.",
+      "definitions": "The ratio has total prefix length in its numerator and leading length plus one base length in its denominator. The power begins at the leading offset.",
+      "dependencies": "The calculation uses natural lengths cast to the reals and the common definition of fractional power.",
+      "hypotheses": "The block is a positive-base fractional power and its concatenation with the initial segment starts at the first letter of the witness.",
+      "nonvacuity": "Threshold one is witnessed at arbitrary lengths by one-copy prefixes. Infinite exponent requires arbitrarily high thresholds as well.",
+      "quantifiers": "For each real threshold and each requested minimum total prefix length, there must be a leading length, a base length and a power length that work.",
+      "scope_and_credit": "Definition One dot One supplies the normalization and the open paragraph requires the Diophantine exponent to be infinite.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded binary case provides a precedent. The smallest period covered by the combined claim is three.",
+      "clause": "joint-conclusion",
+      "conclusion": "The initial admissible values have a finite upper bound and the Diophantine thresholds are unbounded on the very same word.",
+      "definitions": "The two assertions use the admitted exponents defined from that word at offset zero or after a finite leading segment respectively.",
+      "dependencies": "The conjunction uses the preceding definitions of admitted rational exponents and real thresholds, with no imported theorem for the conjecture.",
+      "hypotheses": "The claimant is a single aperiodic regular episturmian word with the chosen directive and given period.",
+      "nonvacuity": "Both exponent sets already contain one. The simultaneous requirement places distinct constraints on their upper behavior.",
+      "quantifiers": "The boundedness and infinite-threshold assertions are conjoined inside the scope of the same existential word for each period.",
+      "scope_and_credit": "The joint existence claim is Peltomäki’s conjecture on page thirty-four. The finiteness equivalence on page forty-six is a separate claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e5c15ccd04faec42f2a2baa5178d12b587fcfb13a5f047573d3ee8cd0d0d0bc",
+  "repository": "lean4human/L4H-20261212-002507-773E-ExponentSeparationInRegularEpisturmianWords",
+  "reviewer_operation": "site-review-pURYod1PqV61QChq47u_9agcNah6D-sAaHeSX4pxDnk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete conjecture is stated on page thirty-four, immediately after the proof of Theorem Six dot Six. The text addresses a given period above two in the regular class and requires the same word to have finite initial critical exponent and infinite Diophantine exponent. The manuscript supplies that quantifier order and the operative definitions. The Lean target preserves the period restriction, the directive and language conditions, aperiodicity, the arbitrarily long base prefixes for the initial exponent, the arbitrarily long total prefixes for the Diophantine exponent, and the conjunction in the positive direction.",
+  "source_digest": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3",
+  "target_id": "proposition"
+}
