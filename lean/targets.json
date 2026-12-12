@@ -24,6 +24,30 @@
           "value": "这条猜想考察每个更大的指令词周期下，从首字母起始的重复幂指数能否有界，同时允许在有限前导段之后开始重复时，归一化的前缀长度比可以任意大。"
         }
       },
+      "review": {
+        "boundary_cases": "The Sturmian period two is outside the claim, and three is the first included period. Runs and power blocks must be nonempty. A fractional power can be one exact copy and a Diophantine prefix can have an empty leading word.",
+        "correspondence": {
+          "conclusion": "One witness at each period must satisfy both bounds together. Its admitted rational initial exponents have a common rational upper bound and its admitted real Diophantine thresholds include every real number.",
+          "correspondence": "Permuting the cycle letters to consecutive natural labels preserves factors, powers and periodicity. Strictly increasing run starts encode positive run lengths. Finite blocks are lists of consecutive letters and powers are encoded by their local period. The stated finite and infinite suprema correspond to boundedness and unboundedness of the two nonempty sets.",
+          "definitions": "Definition One dot One gives the real Diophantine thresholds. Section Two gives fractional powers and aperiodicity. The opening of Section Three gives palindromic closure and factor-language equality. Equation Two and Definition Three dot Four give the run decomposition and regularity. Definition Six dot Two gives the rational initial critical exponents.",
+          "hypotheses": "For each integer period greater than two the witness has a regular directive on a finite alphabet and no ultimately periodic tail. The choice of directive and word can depend on the period. Directive run lengths are positive integers and can grow without bound.",
+          "reviewer": "site-review-pURYod1PqV61QChq47u_9agcNah6D-sAaHeSX4pxDnk",
+          "scope": "The target formally states the positive proposition for the page thirty-four conjecture. Theorem Six dot Six and the Sturmian precedent supply background. Conjecture Eight dot Four concerns a separate equivalence about Diophantine finiteness and partial quotients.",
+          "source_statement": "Page thirty-four of the fixed preprint, in Section Six, subsection One, contains Peltomäki’s conjecture immediately after the proof of Theorem Six dot Six. The phrase about periods above two is read for each given regular directive period."
+        },
+        "dependencies": "The target defines its own objects using Mathlib sequences, finite alphabets, lists and number types. Theorem Six dot Six explains the significance of unbounded partial quotients in the source and supplies no assumption in the Lean proposition.",
+        "domains": "The period can be represented by a natural number because it is greater than two. The infinite words are natural-indexed sequences on the relabeled finite alphabet and the factors are finite lists. The initial exponent ranges over the rationals and the Diophantine threshold ranges over the reals.",
+        "evidence": {
+          "audit_sha256": "269546bc392620677e128d69de2da5ebb0d3278bab0949bb34e26e31ddbd743a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e5c15ccd04faec42f2a2baa5178d12b587fcfb13a5f047573d3ee8cd0d0d0bc"
+        },
+        "nonvacuity": "Every infinite word admits exponent one and Diophantine threshold one by taking prefixes of arbitrary length as the single power block. This makes the admitted sets nonempty, while the conjecture requires boundedness of the initial exponents and attainment of every real Diophantine threshold for the same word.",
+        "preparer": "site-publication-898277235f83827c3ba99f0085ca9aa4850ac6f2",
+        "reviewer": "site-review-pURYod1PqV61QChq47u_9agcNah6D-sAaHeSX4pxDnk",
+        "source_sha256": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3",
+        "target_digest": "e9d04f456e77057e268605cd52f60f7282fc9eb98a3a4b963e96acdb827480b7"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "898277235f83827c3ba99f0085ca9aa4850ac6f2",
         "sha256": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9d04f456e77057e268605cd52f60f7282fc9eb98a3a4b963e96acdb827480b7"
     }
   }
