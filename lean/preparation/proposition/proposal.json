@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $d>2$, does there exist an aperiodic regular episturmian word $t$ of period $d$ such that",
+      "id": "period",
+      "lean_fragment": "  ∀ d : ℕ, 2 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The period $d$ refers to the directive word's run letters. A directive word $\\Delta=y_1y_2\\cdots=x_1^{a_1}x_2^{a_2}\\cdots$ is regular of period $d$ if $a_k\\ge 1$ for all $k$ and $x_1x_2\\cdots=(x_1\\cdots x_d)^\\omega$ with $x_1,\\ldots,x_d$ pairwise distinct. After relabeling, the alphabet can be taken to be $\\{0,\\ldots,d-1\\}$. There is no bound on the run lengths in the hypotheses.",
+      "id": "directive",
+      "lean_fragment": "    let regularDirective := fun (directive : ℕ → Fin d) (runStart : ℕ → ℕ) =>\n      runStart 0 = 0 ∧\n        (∀ k : ℕ, runStart k < runStart (k + 1)) ∧\n        (∀ k i : ℕ, runStart k ≤ i → i < runStart (k + 1) →\n          (directive i).val = k % d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Starting with $u_1=\\varepsilon$, let $u_{k+1}$ be the shortest palindrome with prefix $u_k y_k$, and let $c_\\Delta$ be the infinite word with all the $u_k$ as prefixes.",
+      "id": "palindromic-closure",
+      "lean_fragment": "      regularDirective directive runStart ∧ central 0 = [] ∧\n        (∀ k : ℕ, shortestPalindrome (central k ++ [directive k]) (central (k + 1))) ∧\n        (∀ k : ℕ, factor standard 0 (central k).length = central k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $t$ is episturmian with directive word $\\Delta$ if its set of finite contiguous factors equals that of $c_\\Delta$. It is regular of period $d$ if its directive word is regular of that period.",
+      "id": "factor-language",
+      "lean_fragment": "        (∀ block : List (Fin d),\n          (∃ offset : ℕ, factor word offset block.length = block) ↔\n          (∃ offset : ℕ, factor standard offset block.length = block)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Words are right-infinite over a finite alphabet.",
+      "id": "aperiodicity",
+      "lean_fragment": "        (¬ ∃ offset period : ℕ, 0 < period ∧\n          ∀ i : ℕ, offset ≤ i → word (i + period) = word i) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty finite word $V$, a fractional power $V^e$ with $e\\ge 1$ is a prefix of $V^\\omega$ of length $e|V|$, when this length is an integer.",
+      "id": "fractional-power",
+      "lean_fragment": "    let fractionalPower := fun (word : ℕ → Fin d) (offset period length : ℕ) =>\n      0 < period ∧ period ≤ length ∧\n        (∀ i : ℕ, i + period < length → word (offset + i) = word (offset + i + period))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial critical exponent $\\operatorname{ice}(t)$ is the supremum of the rational numbers $\\rho$ for which $V^\\rho$ is a prefix of $t$ for arbitrarily long prefixes $V$ of $t$.",
+      "id": "initial-exponent",
+      "lean_fragment": "    let iceAdmits := fun (word : ℕ → Fin d) (exponent : ℚ) =>\n      ∀ minBaseLength : ℕ, ∃ period length : ℕ,\n        minBaseLength ≤ period ∧ fractionalPower word 0 period length ∧\n          (length : ℚ) / (period : ℚ) = exponent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real numbers $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $\\lvert UV^e\\rvert/\\lvert UV\\rvert\\ge\\rho$. Here $U$ is a finite word and may be empty.",
+      "id": "diophantine-exponent",
+      "lean_fragment": "    let dioAdmits := fun (word : ℕ → Fin d) (threshold : ℝ) =>\n      ∀ minPrefixLength : ℕ, ∃ offset period length : ℕ,\n        minPrefixLength ≤ offset + length ∧ fractionalPower word offset period length ∧\n          threshold ≤ ((offset + length : ℕ) : ℝ) / ((offset + period : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{ice}(t)<\\infty \\quad\\text{and}\\quad \\operatorname{dio}(t)=\\infty?$$",
+      "id": "joint-conclusion",
+      "lean_fragment": "        (∃ bound : ℚ, ∀ exponent : ℚ, iceAdmits word exponent → exponent ≤ bound) ∧\n        (∀ threshold : ℝ, dioAdmits word threshold)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-898277235f83827c3ba99f0085ca9aa4850ac6f2",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for one aperiodic regular episturmian word at each directive period above two whose initial critical exponent is finite and whose Diophantine exponent is infinite. It uses palindromic closure and factor language equality to identify eligible words.",
+      "credit": "Jarkko Peltomäki posed the conjecture immediately after the proof of his regular-word finiteness criterion. He cites Valérie Berthé, Charles Holton and Luca Q. Zamboni for the Sturmian precedent.",
+      "motivation": "The initial critical exponent measures powers anchored at the first letter. The Diophantine exponent permits a finite leading word and measures the resulting prefix length relative to the leading word and one copy of the repeated block. The binary Sturmian example motivates asking whether the two finiteness properties can also differ at every larger directive period.",
+      "statement": "For every integer $d>2$, does there exist an aperiodic regular episturmian word $t$ of period $d$ such that\n$$\\operatorname{ice}(t)<\\infty \\quad\\text{and}\\quad \\operatorname{dio}(t)=\\infty?$$",
+      "title": "Finite initial critical exponent and infinite Diophantine exponent in regular episturmian words"
+    },
+    "zh": {
+      "contribution": "形式化目标要求对每个大于二的指令周期找到一个非最终周期规则上斯图姆词，使同一个词的初始临界指数有限而丢番图指数无穷。词的类别由回文闭包和有限因子语言相等来刻画。",
+      "credit": "雅尔科·佩尔托迈基在证明规则上斯图姆词的丢番图指数有限性判据后提出这条猜想。他引用瓦莱丽·贝尔泰、查尔斯·霍尔顿和卢卡·赞博尼的工作说明斯图姆词情形的先例。",
+      "motivation": "初始临界指数衡量从首字母开始的重复幂。丢番图指数允许重复之前有一段有限前导词，并以该前导词加一次重复基词的长度来归一化前缀长度。二字母斯图姆词中的例子引出了每个更大指令周期能否出现这种差异的问题。",
+      "statement": "对每个整数 $d>2$，是否存在一个周期为 $d$ 的非最终周期规则上斯图姆词 $t$，使得\n$$\\operatorname{ice}(t)<\\infty,\\qquad \\operatorname{dio}(t)=\\infty?$$",
+      "title": "规则上斯图姆词能否有有限的初始临界指数和无穷的丢番图指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002507-773E-ExponentSeparationInRegularEpisturmianWords",
+  "review_scope": {
+    "boundary_cases": "The Sturmian period two is outside the claim, and three is the first included period. Runs and power blocks must be nonempty. A fractional power can be one exact copy and a Diophantine prefix can have an empty leading word.",
+    "correspondence": {
+      "conclusion": "One witness at each period must satisfy both bounds together. Its admitted rational initial exponents have a common rational upper bound and its admitted real Diophantine thresholds include every real number.",
+      "correspondence": "Permuting the cycle letters to consecutive natural labels preserves factors, powers and periodicity. Strictly increasing run starts encode positive run lengths. Finite blocks are lists of consecutive letters and powers are encoded by their local period. The stated finite and infinite suprema correspond to boundedness and unboundedness of the two nonempty sets.",
+      "definitions": "Definition One dot One gives the real Diophantine thresholds. Section Two gives fractional powers and aperiodicity. The opening of Section Three gives palindromic closure and factor-language equality. Equation Two and Definition Three dot Four give the run decomposition and regularity. Definition Six dot Two gives the rational initial critical exponents.",
+      "hypotheses": "For each integer period greater than two the witness has a regular directive on a finite alphabet and no ultimately periodic tail. The choice of directive and word can depend on the period. Directive run lengths are positive integers and can grow without bound.",
+      "reviewer": "site-review-pURYod1PqV61QChq47u_9agcNah6D-sAaHeSX4pxDnk",
+      "scope": "The target formally states the positive proposition for the page thirty-four conjecture. Theorem Six dot Six and the Sturmian precedent supply background. Conjecture Eight dot Four concerns a separate equivalence about Diophantine finiteness and partial quotients.",
+      "source_statement": "Page thirty-four of the fixed preprint, in Section Six, subsection One, contains Peltomäki’s conjecture immediately after the proof of Theorem Six dot Six. The phrase about periods above two is read for each given regular directive period."
+    },
+    "dependencies": "The target defines its own objects using Mathlib sequences, finite alphabets, lists and number types. Theorem Six dot Six explains the significance of unbounded partial quotients in the source and supplies no assumption in the Lean proposition.",
+    "domains": "The period can be represented by a natural number because it is greater than two. The infinite words are natural-indexed sequences on the relabeled finite alphabet and the factors are finite lists. The initial exponent ranges over the rationals and the Diophantine threshold ranges over the reals.",
+    "nonvacuity": "Every infinite word admits exponent one and Diophantine threshold one by taking prefixes of arbitrary length as the single power block. This makes the admitted sets nonempty, while the conjecture requires boundedness of the initial exponents and attainment of every real Diophantine threshold for the same word.",
+    "preparer": "site-publication-898277235f83827c3ba99f0085ca9aa4850ac6f2",
+    "reviewer": "site-review-pURYod1PqV61QChq47u_9agcNah6D-sAaHeSX4pxDnk",
+    "source_sha256": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3",
+    "target_digest": "e9d04f456e77057e268605cd52f60f7282fc9eb98a3a4b963e96acdb827480b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Six, subsection One, page thirty-four, in the paragraph immediately after the proof of Theorem Six dot Six.",
+    "path": "README.md",
+    "prior_credit": "Valérie Berthé, Charles Holton and Luca Q. Zamboni established the Sturmian precedent. Jarkko Peltomäki proved the Diophantine finiteness criterion for regular episturmian words in Theorem Six dot Six and posed the conjecture in the following paragraph.",
+    "revision": "898277235f83827c3ba99f0085ca9aa4850ac6f2",
+    "sha256": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3"
+  },
+  "source_digest": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3",
+  "sources": {
+    "README.md": {
+      "sha256": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 < d →\n    let factor := fun (word : ℕ → Fin d) (offset length : ℕ) =>\n      List.ofFn (fun i : Fin length => word (offset + i.val))\n    let regularDirective := fun (directive : ℕ → Fin d) (runStart : ℕ → ℕ) =>\n      runStart 0 = 0 ∧\n        (∀ k : ℕ, runStart k < runStart (k + 1)) ∧\n        (∀ k i : ℕ, runStart k ≤ i → i < runStart (k + 1) →\n          (directive i).val = k % d)\n    let shortestPalindrome := fun (seed palindrome : List (Fin d)) =>\n      let extendsSeed := fun (candidate : List (Fin d)) =>\n        ∃ suffix : List (Fin d), candidate = seed ++ suffix\n      palindrome.reverse = palindrome ∧ extendsSeed palindrome ∧\n        (∀ candidate : List (Fin d),\n          candidate.reverse = candidate → extendsSeed candidate →\n          palindrome.length ≤ candidate.length)\n    let fractionalPower := fun (word : ℕ → Fin d) (offset period length : ℕ) =>\n      0 < period ∧ period ≤ length ∧\n        (∀ i : ℕ, i + period < length → word (offset + i) = word (offset + i + period))\n    let iceAdmits := fun (word : ℕ → Fin d) (exponent : ℚ) =>\n      ∀ minBaseLength : ℕ, ∃ period length : ℕ,\n        minBaseLength ≤ period ∧ fractionalPower word 0 period length ∧\n          (length : ℚ) / (period : ℚ) = exponent\n    let dioAdmits := fun (word : ℕ → Fin d) (threshold : ℝ) =>\n      ∀ minPrefixLength : ℕ, ∃ offset period length : ℕ,\n        minPrefixLength ≤ offset + length ∧ fractionalPower word offset period length ∧\n          threshold ≤ ((offset + length : ℕ) : ℝ) / ((offset + period : ℕ) : ℝ)\n    ∃ (directive word : ℕ → Fin d) (runStart : ℕ → ℕ)\n        (central : ℕ → List (Fin d)) (standard : ℕ → Fin d),\n      regularDirective directive runStart ∧ central 0 = [] ∧\n        (∀ k : ℕ, shortestPalindrome (central k ++ [directive k]) (central (k + 1))) ∧\n        (∀ k : ℕ, factor standard 0 (central k).length = central k) ∧\n        (∀ block : List (Fin d),\n          (∃ offset : ℕ, factor word offset block.length = block) ↔\n          (∃ offset : ℕ, factor standard offset block.length = block)) ∧\n        (¬ ∃ offset period : ℕ, 0 < period ∧\n          ∀ i : ℕ, offset ≤ i → word (i + period) = word i) ∧\n        (∃ bound : ℚ, ∀ exponent : ℚ, iceAdmits word exponent → exponent ≤ bound) ∧\n        (∀ threshold : ℝ, dioAdmits word threshold)\n",
+    "state": "preparing",
+    "target_digest": "e9d04f456e77057e268605cd52f60f7282fc9eb98a3a4b963e96acdb827480b7"
+  },
+  "target_id": "proposition"
+}
