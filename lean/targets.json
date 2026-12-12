@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-002507-773E-ExponentSeparationInRegularEpisturmianWords",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d>2$, does there exist an aperiodic regular episturmian word $t$ of period $d$ such that\n$$\\operatorname{ice}(t)<\\infty \\quad\\text{and}\\quad \\operatorname{dio}(t)=\\infty?$$",
+          "title": "Finite initial critical exponent and infinite Diophantine exponent in regular episturmian words",
+          "value": "The conjecture asks whether repetition starting at the first letter can have bounded exponent even when allowing a finite initial segment gives arbitrarily large normalized repetition ratios, for every larger directive period."
+        },
+        "zh": {
+          "statement": "对每个整数 $d>2$，是否存在一个周期为 $d$ 的非最终周期规则上斯图姆词 $t$，使得\n$$\\operatorname{ice}(t)<\\infty,\\qquad \\operatorname{dio}(t)=\\infty?$$",
+          "title": "规则上斯图姆词能否有有限的初始临界指数和无穷的丢番图指数",
+          "value": "这条猜想考察每个更大的指令词周期下，从首字母起始的重复幂指数能否有界，同时允许在有限前导段之后开始重复时，归一化的前缀长度比可以任意大。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Six, subsection One, page thirty-four, in the paragraph immediately after the proof of Theorem Six dot Six.",
+        "path": "README.md",
+        "prior_credit": "Valérie Berthé, Charles Holton and Luca Q. Zamboni established the Sturmian precedent. Jarkko Peltomäki proved the Diophantine finiteness criterion for regular episturmian words in Theorem Six dot Six and posed the conjecture in the following paragraph.",
+        "revision": "898277235f83827c3ba99f0085ca9aa4850ac6f2",
+        "sha256": "dfc779873dc4a460e22e19abf1185b4fa8f73e54145dd9a3765f28de139bffe3"
+      },
+      "state": "preparing",
+      "target_digest": "e9d04f456e77057e268605cd52f60f7282fc9eb98a3a4b963e96acdb827480b7"
+    }
+  }
 }
